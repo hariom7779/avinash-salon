@@ -1,0 +1,64 @@
+/* Premium design. Every rule is scoped to [data-design="premium"], so the classic design is unaffected. */
+[data-design="premium"] { --radius:10px; }
+[data-design="premium"] .premium-only { display:block; }
+[data-design="premium"] h1 { font-size:clamp(2.9rem, 8vw, 6.4rem); font-weight:500; }
+[data-design="premium"] .hero-tall { align-items:flex-end; min-height:100svh; }
+[data-design="premium"] .hero::after { background:linear-gradient(90deg, color-mix(in srgb, var(--secondary) 90%, transparent), color-mix(in srgb, var(--primary) 40%, transparent)); }
+[data-design="premium"] .hero-bg { animation:slow-zoom 16s ease-out both; }
+[data-design="premium"] .hero-content { animation:rise 1s ease-out both; }
+@keyframes slow-zoom { from { transform:scale(1.12); } to { transform:scale(1); } }
+@keyframes rise { from { opacity:0; transform:translateY(34px); } to { opacity:1; transform:none; } }
+[data-design="premium"] .eyebrow::before { content:""; display:inline-block; width:34px; height:1px; margin-right:12px; vertical-align:middle; background:currentColor; }
+
+/* Dark sections mixed with white ones */
+[data-design="premium"] .section-feature { background:var(--secondary); color:#fff; }
+[data-design="premium"] .section-feature .eyebrow { color:#a9c6ea; }
+[data-design="premium"] .section-feature .btn-outline:not(.card .btn):hover { background:#fff; color:var(--primary); }
+[data-design="premium"] .section-menu { background:var(--background); }
+
+/* Bigger featured styles, staggered */
+[data-design="premium"] .section-feature .container { width:min(1360px, 100% - 40px); }
+[data-design="premium"] .style-tile { aspect-ratio:2/3; border-radius:var(--radius); }
+[data-design="premium"] .style-info { padding:60px 22px 22px; background:linear-gradient(transparent, rgba(8,12,20,.92)); }
+[data-design="premium"] .style-info strong { font-size:1.7rem; }
+@media (min-width:1041px) { [data-design="premium"] .style-tile:nth-child(even) { transform-origin:center; margin-top:42px; margin-bottom:-42px; } }
+[data-design="premium"] .section-feature .center { margin-top:86px; }
+
+/* Larger, more prominent gallery */
+[data-design="premium"] .gallery-grid { grid-auto-rows:330px; gap:18px; }
+[data-design="premium"] .gallery-grid .tile:nth-child(7n+1) { grid-column:span 2; grid-row:span 2; }
+@media (max-width:760px) { [data-design="premium"] .gallery-grid { grid-auto-rows:200px; gap:10px; } }
+
+/* Detailed service cards: photo with price plate */
+[data-design="premium"] .grid-services { grid-template-columns:repeat(auto-fill, minmax(min(100%, 480px), 1fr)); gap:32px; }
+[data-design="premium"] .service-card .card-media { aspect-ratio:16/10; }
+[data-design="premium"] .service-card .card-body { padding:28px; }
+[data-design="premium"] .service-card .card-title { flex-direction:row; justify-content:space-between; align-items:flex-start; gap:14px; }
+[data-design="premium"] .service-card h3 { font-size:1.9rem; }
+[data-design="premium"] .service-card .price { background:var(--primary); color:#fff; padding:8px 14px; border-radius:var(--radius); font-size:1rem; }
+[data-design="premium"] .includes { margin:0 0 1.4rem; display:grid; gap:2px; }
+
+/* Larger customer photography with overlapping review panel */
+[data-design="premium"] .customers { gap:36px; }
+[data-design="premium"] #customers .container { width:min(1320px, 100% - 40px); }
+@media (min-width:761px) { [data-design="premium"] .customers.grid-4 { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+@media (max-width:760px) { [data-design="premium"] .customers { grid-template-columns:minmax(0,1fr); } }
+[data-design="premium"] .customer-card { background:transparent; border:0; overflow:visible; }
+[data-design="premium"] .customer-card .card-media { aspect-ratio:4/5; max-height:640px; width:100%; border-radius:var(--radius); }
+[data-design="premium"] .customer-card .card-body { position:relative; margin:-76px 18px 0; background:var(--primary); color:#fff; border-radius:var(--radius); box-shadow:var(--shadow); }
+[data-design="premium"] .customer-card:hover { box-shadow:none; }
+
+/* Pricing layout: two columns of framed menus */
+[data-design="premium"] .section-menu .narrow { max-width:1180px; }
+[data-design="premium"] .menu-group { border:1px solid var(--line); border-top:4px solid var(--accent); border-radius:var(--radius); padding:28px clamp(16px,4vw,36px); box-shadow:var(--shadow); }
+[data-design="premium"] .menu .price { font-family:var(--serif); font-size:1.4rem; }
+
+/* Wider comparisons */
+[data-design="premium"] .ba-frame { aspect-ratio:1; border-radius:var(--radius); }
+@media (max-width:760px) { [data-design="premium"] .ba-frame { aspect-ratio:4/5; } }
+
+/* Sophisticated transitions */
+[data-design="premium"].animate .reveal:not(.visible) { transform:translateY(46px) scale(.97); }
+[data-design="premium"].animate .reveal { transition:opacity .9s var(--delay,0ms), transform .8s cubic-bezier(.2,.7,.2,1), box-shadow .4s; }
+[data-design="premium"] .btn-primary { box-shadow:0 12px 26px -12px var(--accent); }
+[data-design="premium"] .section-feature .chip[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); }
